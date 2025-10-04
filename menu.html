@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Menu - Bifana Restaurant</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#A52A2A',
+                        secondary: '#5F8247'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .menu-item {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn.active {
+            background-color: #A52A2A;
+            color: white;
+        }
+
+        .dietary-filter.active {
+            background-color: #5F8247;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900">
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-['Pacifico'] text-primary">Bifana</div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html"
+                        data-readdy="true"
+                        class="text-gray-900 hover:text-primary transition-colors font-medium">Home</a>
+                    <a href="#" class="text-primary font-medium">Menu</a>
+                    <a href="#" class="text-gray-900 hover:text-primary transition-colors font-medium">About</a>
+                    <a href="#" class="text-gray-900 hover:text-primary transition-colors font-medium">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html"
+                    data-readdy="true"
+                    class="block px-3 py-2 text-gray-900 hover:text-primary transition-colors">Home</a>
+                <a href="#" class="block px-3 py-2 text-primary">Menu</a>
+                <a href="#" class="block px-3 py-2 text-gray-900 hover:text-primary transition-colors">About</a>
+                <a href="#" class="block px-3 py-2 text-gray-900 hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <div class="bg-stone-50 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-4">
+                    <a href="index.html"
+                        data-readdy="true"
+                        class="flex items-center text-gray-600 hover:text-primary transition-colors mr-4">
+                        <div class="w-5 h-5 flex items-center justify-center mr-2">
+                            <i class="ri-arrow-left-line"></i>
+                        </div>
+                        Back to Home
+                    </a>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-4">Complete Menu</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover our full collection of Mediterranean and European dishes, crafted with the finest
+                    ingredients and authentic flavors
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white py-8 sticky top-16 z-40 border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="flex flex-wrap gap-2">
+                    <button
+                        class="filter-btn active px-4 py-2 !rounded-button font-medium transition-all whitespace-nowrap"
+                        data-category="all">All Items</button>
+                    <button
+                        class="filter-btn px-4 py-2 !rounded-button font-medium bg-gray-100 hover:bg-gray-200 transition-all whitespace-nowrap"
+                        data-category="appetizers">Appetizers</button>
+                    <button
+                        class="filter-btn px-4 py-2 !rounded-button font-medium bg-gray-100 hover:bg-gray-200 transition-all whitespace-nowrap"
+                        data-category="mains">Main Courses</button>
+                    <button
+                        class="filter-btn px-4 py-2 !rounded-button font-medium bg-gray-100 hover:bg-gray-200 transition-all whitespace-nowrap"
+                        data-category="desserts">Desserts</button>
+                    <button
+                        class="filter-btn px-4 py-2 !rounded-button font-medium bg-gray-100 hover:bg-gray-200 transition-all whitespace-nowrap"
+                        data-category="beverages">Beverages</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-sm font-medium text-gray-700 flex items-center">Dietary:</span>
+                    <button
+                        class="dietary-filter px-3 py-1 text-sm !rounded-button font-medium bg-gray-100 hover:bg-gray-200 transition-all whitespace-nowrap"
+                        data-dietary="vegetarian">
+                        <div class="w-4 h-4 flex items-center justify-center mr-1 inline-block">
+                            <i class="ri-leaf-line text-xs"></i>
+                        </div>
+                        Vegetarian
+                    </button>
+                    <button
+                        class="dietary-filter px-3 py-1 text-sm !rounded-button font-medium bg-gray-100 hover:bg-gray-200 transition-all whitespace-nowrap"
+                        data-dietary="vegan">
+                        <div class="w-4 h-4 flex items-center justify-center mr-1 inline-block">
+                            <i class="ri-plant-line text-xs"></i>
+                        </div>
+                        Vegan
+                    </button>
+                    <button
+                        class="dietary-filter px-3 py-1 text-sm !rounded-button font-medium bg-gray-100 hover:bg-gray-200 transition-all whitespace-nowrap"
+                        data-dietary="gluten-free">
+                        <span class="text-xs font-bold mr-1">GF</span>
+                        Gluten-Free
+                    </button>
+                    <button
+                        class="dietary-filter px-3 py-1 text-sm !rounded-button font-medium bg-gray-100 hover:bg-gray-200 transition-all whitespace-nowrap"
+                        data-dietary="dairy-free">
+                        <span class="text-xs font-bold mr-1">DF</span>
+                        Dairy-Free
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <main class="py-12 bg-white min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="appetizers-section" class="category-section mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-primary pb-2">Appetizers</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="appetizers"
+                        data-dietary="vegetarian">
+                        <img src="https://readdy.ai/api/search-image?query=mediterranean%20bruschetta%20with%20fresh%20tomatoes%20basil%20olive%20oil%20on%20toasted%20bread%20elegant%20restaurant%20presentation%20white%20plate%20premium%20food%20photography&width=400&height=300&seq=bruschetta&orientation=landscape"
+                            alt="Mediterranean Bruschetta" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Mediterranean Bruschetta</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Toasted sourdough with fresh tomatoes, basil, garlic,
+                                and extra virgin olive oil</p>
+                            <div class="text-xl font-bold text-primary mt-auto">1,800.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="appetizers"
+                        data-dietary="">
+                        <img src="https://readdy.ai/api/search-image?query=grilled%20octopus%20with%20olive%20oil%20lemon%20herbs%20mediterranean%20style%20elegant%20restaurant%20presentation%20white%20plate%20premium%20seafood%20photography&width=400&height=300&seq=octopus&orientation=landscape"
+                            alt="Grilled Octopus" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Grilled Octopus</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Tender octopus with olive oil, lemon, capers, and
+                                roasted potatoes</p>
+                            <div class="text-xl font-bold text-primary mt-auto">4,500.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="appetizers"
+                        data-dietary="vegetarian">
+                        <img src="https://readdy.ai/api/search-image?query=burrata%20cheese%20with%20arugula%20cherry%20tomatoes%20balsamic%20glaze%20elegant%20restaurant%20presentation%20white%20plate%20premium%20italian%20food%20photography&width=400&height=300&seq=burrata&orientation=landscape"
+                            alt="Burrata Caprese" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Burrata Caprese</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Creamy burrata with heirloom tomatoes, arugula, and
+                                balsamic reduction</p>
+                            <div class="text-xl font-bold text-primary mt-auto">2,800.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="appetizers"
+                        data-dietary="gluten-free">
+                        <img src="https://readdy.ai/api/search-image?query=charcuterie%20board%20with%20cured%20meats%20cheese%20olives%20nuts%20elegant%20restaurant%20presentation%20wooden%20board%20premium%20food%20photography&width=400&height=300&seq=charcuterie&orientation=landscape"
+                            alt="Artisan Charcuterie" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Artisan Charcuterie</h3>
+                                <div class="flex items-center space-x-1">
+                                    <span class="text-xs font-bold text-secondary">GF</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Selection of cured meats, artisan cheeses, olives, and
+                                honeycomb</p>
+                            <div class="text-xl font-bold text-primary mt-auto">4,800.00 DA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="mains-section" class="category-section mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-primary pb-2">Main Courses</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="mains"
+                        data-dietary="">
+                        <img src="https://readdy.ai/api/search-image?query=truffle%20pasta%20with%20black%20truffle%20parmesan%20cheese%20fresh%20herbs%20elegant%20restaurant%20presentation%20white%20plate%20premium%20italian%20food%20photography&width=400&height=300&seq=truffle-pasta&orientation=landscape"
+                            alt="Truffle Pasta" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Truffle Pasta</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Hand-made tagliatelle with black truffle, aged
+                                parmesan, and fresh herbs</p>
+                            <div class="text-xl font-bold text-primary mt-auto">5,000.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="mains"
+                        data-dietary="">
+                        <img src="https://readdy.ai/api/search-image?query=mediterranean%20sea%20bass%20grilled%20with%20olive%20oil%20lemon%20herbs%20vegetables%20elegant%20restaurant%20presentation%20white%20plate%20premium%20seafood%20photography&width=400&height=300&seq=sea-bass&orientation=landscape"
+                            alt="Mediterranean Sea Bass" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Mediterranean Sea Bass</h3>
+                                <div class="flex items-center space-x-1">
+                                    <span class="text-xs font-bold text-secondary">GF</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Grilled with olive oil, lemon, rosemary, and seasonal
+                                vegetables</p>
+                            <div class="text-xl font-bold text-primary mt-auto">6,500.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="mains"
+                        data-dietary="">
+                        <img src="https://readdy.ai/api/search-image?query=wood%20fired%20pizza%20margherita%20with%20fresh%20mozzarella%20basil%20tomato%20sauce%20elegant%20restaurant%20presentation%20wooden%20board%20premium%20italian%20food%20photography&width=400&height=300&seq=pizza&orientation=landscape"
+                            alt="Wood-Fired Pizza" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Wood-Fired Pizza Margherita</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">San Marzano tomatoes, buffalo mozzarella, fresh basil,
+                                extra virgin olive oil</p>
+                            <div class="text-xl font-bold text-primary mt-auto">3,000.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="mains"
+                        data-dietary="">
+                        <img src="https://readdy.ai/api/search-image?query=lamb%20rack%20with%20herbs%20garlic%20roasted%20vegetables%20elegant%20restaurant%20presentation%20white%20plate%20premium%20meat%20food%20photography&width=400&height=300&seq=lamb&orientation=landscape"
+                            alt="Herb-Crusted Lamb" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Herb-Crusted Lamb</h3>
+                                <div class="flex items-center space-x-1">
+                                    <span class="text-xs font-bold text-secondary">GF</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Rack of lamb with rosemary crust, roasted vegetables,
+                                and red wine jus</p>
+                            <div class="text-xl font-bold text-primary mt-auto">8,500.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="mains"
+                        data-dietary="vegetarian vegan">
+                        <img src="https://readdy.ai/api/search-image?query=mediterranean%20vegetable%20risotto%20with%20seasonal%20vegetables%20herbs%20elegant%20restaurant%20presentation%20white%20plate%20premium%20vegetarian%20food%20photography&width=400&height=300&seq=risotto&orientation=landscape"
+                            alt="Mediterranean Risotto" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Mediterranean Risotto</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-plant-line text-secondary text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Creamy arborio rice with seasonal vegetables, herbs,
+                                and nutritional yeast</p>
+                            <div class="text-xl font-bold text-primary mt-auto">4,200.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="mains"
+                        data-dietary="">
+                        <img src="https://readdy.ai/api/search-image?query=chicken%20parmigiana%20with%20tomato%20sauce%20mozzarella%20cheese%20pasta%20elegant%20restaurant%20presentation%20white%20plate%20premium%20italian%20food%20photography&width=400&height=300&seq=chicken&orientation=landscape"
+                            alt="Chicken Parmigiana" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Chicken Parmigiana</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Breaded chicken breast with marinara sauce,
+                                mozzarella, and linguine</p>
+                            <div class="text-xl font-bold text-primary mt-auto">4,600.00 DA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="desserts-section" class="category-section mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-primary pb-2">Desserts</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="desserts"
+                        data-dietary="vegetarian">
+                        <img src="https://readdy.ai/api/search-image?query=classic%20tiramisu%20with%20cocoa%20powder%20mascarpone%20coffee%20elegant%20restaurant%20presentation%20white%20plate%20premium%20italian%20dessert%20photography&width=400&height=300&seq=tiramisu&orientation=landscape"
+                            alt="Classic Tiramisu" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Classic Tiramisu</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Traditional Italian dessert with mascarpone, espresso,
+                                and cocoa</p>
+                            <div class="text-xl font-bold text-primary mt-auto">1,800.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="desserts"
+                        data-dietary="vegetarian gluten-free">
+                        <img src="https://readdy.ai/api/search-image?query=panna%20cotta%20with%20berry%20compote%20elegant%20restaurant%20presentation%20glass%20cup%20premium%20italian%20dessert%20photography&width=400&height=300&seq=pannacotta&orientation=landscape"
+                            alt="Vanilla Panna Cotta" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Vanilla Panna Cotta</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-secondary">GF</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Silky vanilla custard with seasonal berry compote and
+                                mint</p>
+                            <div class="text-xl font-bold text-primary mt-auto">1,500.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="desserts"
+                        data-dietary="vegetarian">
+                        <img src="https://readdy.ai/api/search-image?query=chocolate%20lava%20cake%20with%20vanilla%20ice%20cream%20elegant%20restaurant%20presentation%20white%20plate%20premium%20dessert%20photography&width=400&height=300&seq=lava-cake&orientation=landscape"
+                            alt="Chocolate Lava Cake" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Chocolate Lava Cake</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Warm chocolate cake with molten center, served with
+                                vanilla gelato</p>
+                            <div class="text-xl font-bold text-primary mt-auto">2,200.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="desserts"
+                        data-dietary="vegetarian gluten-free">
+                        <img src="https://readdy.ai/api/search-image?query=lemon%20sorbet%20with%20fresh%20mint%20elegant%20restaurant%20presentation%20glass%20bowl%20premium%20dessert%20photography&width=400&height=300&seq=sorbet&orientation=landscape"
+                            alt="Lemon Sorbet" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Lemon Sorbet</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-secondary">GF</span>
+                                    <span class="text-xs font-bold text-secondary">DF</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Refreshing house-made sorbet with Amalfi lemons and
+                                fresh mint</p>
+                            <div class="text-xl font-bold text-primary mt-auto">1,000.00 DA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="beverages-section" class="category-section mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-primary pb-2">Beverages</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="beverages"
+                        data-dietary="vegetarian vegan gluten-free dairy-free">
+                        <img src="https://readdy.ai/api/search-image?query=italian%20espresso%20coffee%20in%20white%20cup%20elegant%20restaurant%20presentation%20premium%20coffee%20photography&width=400&height=300&seq=espresso&orientation=landscape"
+                            alt="Italian Espresso" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Italian Espresso</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-plant-line text-secondary text-xs"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-secondary">GF</span>
+                                    <span class="text-xs font-bold text-secondary">DF</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Rich, aromatic espresso from premium Italian coffee
+                                beans</p>
+                            <div class="text-xl font-bold text-primary mt-auto">600.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="beverages"
+                        data-dietary="vegetarian gluten-free dairy-free">
+                        <img src="https://readdy.ai/api/search-image?query=red%20wine%20glass%20with%20elegant%20restaurant%20presentation%20premium%20wine%20photography&width=400&height=300&seq=wine&orientation=landscape"
+                            alt="House Red Wine" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">House Red Wine</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-secondary">GF</span>
+                                    <span class="text-xs font-bold text-secondary">DF</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Carefully selected Tuscan red wine, full-bodied with
+                                berry notes</p>
+                            <div class="text-xl font-bold text-primary mt-auto">1,000.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="beverages"
+                        data-dietary="vegetarian vegan gluten-free dairy-free">
+                        <img src="https://readdy.ai/api/search-image?query=fresh%20lemonade%20with%20mint%20in%20glass%20elegant%20restaurant%20presentation%20premium%20beverage%20photography&width=400&height=300&seq=lemonade&orientation=landscape"
+                            alt="Fresh Lemonade" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Fresh Lemonade</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-plant-line text-secondary text-xs"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-secondary">GF</span>
+                                    <span class="text-xs font-bold text-secondary">DF</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">House-made lemonade with fresh lemons, mint, and
+                                sparkling water</p>
+                            <div class="text-xl font-bold text-primary mt-auto">800.00 DA</div>
+                        </div>
+                    </div>
+                    <div class="menu-item bg-stone-50 !rounded-lg overflow-hidden shadow-sm flex flex-col" data-category="beverages"
+                        data-dietary="vegetarian">
+                        <img src="https://readdy.ai/api/search-image?query=cappuccino%20coffee%20with%20foam%20art%20in%20white%20cup%20elegant%20restaurant%20presentation%20premium%20coffee%20photography&width=400&height=300&seq=cappuccino&orientation=landscape"
+                            alt="Cappuccino" class="w-full h-48 object-cover object-top">
+                        <div class="p-4 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-gray-900">Cappuccino</h3>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-leaf-line text-secondary text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Perfect blend of espresso, steamed milk, and velvety
+                                foam</p>
+                            <div class="text-xl font-bold text-primary mt-auto">700.00 DA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="reservation.html"
+            data-readdy="true"
+            class="bg-primary text-white px-6 py-4 !rounded-button font-semibold shadow-lg hover:bg-opacity-90 transition-all whitespace-nowrap flex items-center">
+            <div class="w-5 h-5 flex items-center justify-center mr-2">
+                <i class="ri-calendar-line"></i>
+            </div>
+            Reserve Table
+        </a>
+    </div>
+    <footer class="bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-3xl font-['Pacifico'] text-primary mb-4">Bifana</div>
+                    <p class="text-gray-400">
+                        Authentic Mediterranean & European dining experience in the heart of the city.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html"
+                                data-readdy="true" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Menu</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>123 Mediterranean Avenue</li>
+                        <li>Downtown District, City 12345</li>
+                        <li>(555) 123-4567</li>
+                        <li>info@bifanarestaurant.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Hours</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Mon-Thu: 5:00 PM - 10:00 PM</li>
+                        <li>Fri-Sat: 5:00 PM - 11:00 PM</li>
+                        <li>Sunday: 4:00 PM - 9:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Bifana Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script id="mobile-menu-toggle">
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+    <script id="menu-filter">
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const dietaryBtns = document.querySelectorAll('.dietary-filter');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const sections = document.querySelectorAll('.category-section');
+            let activeCategory = 'all';
+            let activeDietary = [];
+            function filterItems() {
+                menuItems.forEach(item => {
+                    const itemCategory = item.dataset.category;
+                    const itemDietary = item.dataset.dietary.split(' ').filter(d => d);
+                    let categoryMatch = activeCategory === 'all' || itemCategory === activeCategory;
+                    let dietaryMatch = activeDietary.length === 0 || activeDietary.some(diet => itemDietary.includes(diet));
+                    if (categoryMatch && dietaryMatch) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                sections.forEach(section => {
+                    const sectionItems = section.querySelectorAll('.menu-item:not([style*="display: none"])');
+                    if (sectionItems.length === 0 && activeCategory !== 'all') {
+                        section.style.display = 'none';
+                    } else {
+                        section.style.display = 'block';
+                    }
+                });
+            }
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeCategory = this.dataset.category;
+                    filterItems();
+                });
+            });
+            dietaryBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const dietary = this.dataset.dietary;
+                    if (this.classList.contains('active')) {
+                        this.classList.remove('active');
+                        activeDietary = activeDietary.filter(d => d !== dietary);
+                    } else {
+                        this.classList.add('active');
+                        activeDietary.push(dietary);
+                    }
+                    filterItems();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

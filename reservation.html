@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve Your Table - Bifana Restaurant</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#A52A2A',
+                        secondary: '#5F8247'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group {
+            transition: all 0.2s ease;
+        }
+
+        .form-group:focus-within {
+            transform: translateY(-1px);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #A52A2A;
+            box-shadow: 0 0 0 3px rgba(165, 42, 42, 0.1);
+        }
+
+        .custom-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+
+        .time-slot {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .time-slot:hover {
+            background-color: #f3f4f6;
+            border-color: #A52A2A;
+        }
+
+        .time-slot.selected {
+            background-color: #A52A2A;
+            color: white;
+            border-color: #A52A2A;
+        }
+
+        .party-size-btn {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .party-size-btn:hover {
+            background-color: #f3f4f6;
+            border-color: #A52A2A;
+        }
+
+        .party-size-btn.selected {
+            background-color: #A52A2A;
+            color: white;
+            border-color: #A52A2A;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900">
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-['Pacifico'] text-primary">Bifana</div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html"
+                        data-readdy="true"
+                        class="text-gray-900 hover:text-primary transition-colors font-medium">Home</a>
+                    <a href="menu.html"
+                        data-readdy="true"
+                        class="text-gray-900 hover:text-primary transition-colors font-medium">Menu</a>
+                    <a href="#" class="text-gray-900 hover:text-primary transition-colors font-medium">About</a>
+                    <a href="#" class="text-gray-900 hover:text-primary transition-colors font-medium">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html"
+                    data-readdy="true"
+                    class="block px-3 py-2 text-gray-900 hover:text-primary transition-colors">Home</a>
+                <a href="menu.html"
+                    data-readdy="true"
+                    class="block px-3 py-2 text-gray-900 hover:text-primary transition-colors">Menu</a>
+                <a href="#" class="block px-3 py-2 text-gray-900 hover:text-primary transition-colors">About</a>
+                <a href="#" class="block px-3 py-2 text-gray-900 hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-stone-50 py-16"
+        style="background-image: url('https://readdy.ai/api/search-image?query=elegant%20restaurant%20interior%20with%20warm%20lighting%20wooden%20tables%20chairs%20modern%20mediterranean%20design%20soft%20natural%20light%20left%20side%20faded%20to%20white%20background%20for%20text%20overlay%20sophisticated%20dining%20atmosphere&width=1920&height=600&seq=reservation-hero&orientation=landscape'); background-size: cover; background-position: center; position: relative;">
+        <div class="absolute inset-0 bg-gradient-to-r from-stone-50 via-stone-50/90 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="w-full">
+                <div class="flex items-center mb-4">
+                    <a href="menu.html"
+                        data-readdy="true"
+                        class="flex items-center text-gray-600 hover:text-primary transition-colors mr-4">
+                        <div class="w-5 h-5 flex items-center justify-center mr-2">
+                            <i class="ri-arrow-left-line"></i>
+                        </div>
+                        Back to Menu
+                    </a>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-4">Reserve Your Table</h1>
+                <p class="text-xl text-gray-600 max-w-2xl">
+                    Experience exceptional Mediterranean dining. Book your table now and let us create an unforgettable
+                    culinary journey for you.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <main class="py-16 bg-white min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-stone-50 !rounded-2xl shadow-lg p-8 md:p-12">
+                <form id="reservation-form" class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="form-group">
+                            <label class="block text-sm font-semibold text-gray-900 mb-3">Reservation Date</label>
+                            <div class="relative">
+                                <input type="date" id="reservation-date" name="date" required
+                                    class="w-full px-4 py-3 border border-gray-300 !rounded-lg text-sm focus:ring-2 focus:ring-primary/20 transition-all"
+                                    min="">
+                                <div
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 flex items-center justify-center pointer-events-none">
+                                    <i class="ri-calendar-line text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="block text-sm font-semibold text-gray-900 mb-3">Party Size</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button type="button"
+                                    class="party-size-btn border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                    data-size="1">1 Guest</button>
+                                <button type="button"
+                                    class="party-size-btn border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                    data-size="2">2 Guests</button>
+                                <button type="button"
+                                    class="party-size-btn border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                    data-size="3">3 Guests</button>
+                                <button type="button"
+                                    class="party-size-btn border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                    data-size="4">4 Guests</button>
+                                <button type="button"
+                                    class="party-size-btn border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                    data-size="5">5 Guests</button>
+                                <button type="button"
+                                    class="party-size-btn border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                    data-size="6">6 Guests</button>
+                                <button type="button"
+                                    class="party-size-btn border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                    data-size="7">7 Guests</button>
+                                <button type="button"
+                                    class="party-size-btn border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                    data-size="8+">8+ Guests</button>
+                            </div>
+                            <input type="hidden" id="party-size" name="party-size" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="block text-sm font-semibold text-gray-900 mb-3">Preferred Time</label>
+                        <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="17:00">5:00 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="17:30">5:30 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="18:00">6:00 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="18:30">6:30 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="19:00">7:00 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="19:30">7:30 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="20:00">8:00 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="20:30">8:30 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="21:00">9:00 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="21:30">9:30 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="22:00">10:00 PM</button>
+                            <button type="button"
+                                class="time-slot border border-gray-300 !rounded-lg py-3 text-sm font-medium whitespace-nowrap"
+                                data-time="22:30">10:30 PM</button>
+                        </div>
+                        <input type="hidden" id="reservation-time" name="time" required>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Contact Information</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="block text-sm font-semibold text-gray-900 mb-3">Full Name</label>
+                                <input type="text" id="full-name" name="name" required
+                                    class="w-full px-4 py-3 border border-gray-300 !rounded-lg text-sm focus:ring-2 focus:ring-primary/20 transition-all"
+                                    placeholder="Enter your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="block text-sm font-semibold text-gray-900 mb-3">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required
+                                    class="w-full px-4 py-3 border border-gray-300 !rounded-lg text-sm focus:ring-2 focus:ring-primary/20 transition-all"
+                                    placeholder="Enter your phone number">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="block text-sm font-semibold text-gray-900 mb-3">Email Address</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 border border-gray-300 !rounded-lg text-sm focus:ring-2 focus:ring-primary/20 transition-all"
+                                placeholder="Enter your email address">
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-8">
+                        <div class="form-group">
+                            <label class="block text-sm font-semibold text-gray-900 mb-3">Special Requests</label>
+                            <textarea id="special-requests" name="special-requests" rows="4"
+                                class="w-full px-4 py-3 border border-gray-300 !rounded-lg text-sm focus:ring-2 focus:ring-primary/20 transition-all resize-none"
+                                placeholder="Please let us know about any dietary restrictions, allergies, special occasions, or seating preferences..."></textarea>
+                            <p class="text-xs text-gray-500 mt-2">Optional: Help us make your dining experience perfect
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-8">
+                        <div class="bg-amber-50 border border-amber-200 !rounded-lg p-4 mb-6">
+                            <div class="flex items-start">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3 mt-0.5">
+                                    <i class="ri-information-line text-amber-600"></i>
+                                </div>
+                                <div class="text-sm text-amber-800">
+                                    <p class="font-medium mb-1">Reservation Policy</p>
+                                    <ul class="space-y-1 text-xs">
+                                        <li>• Reservations are held for 15 minutes past the reserved time</li>
+                                        <li>• For parties of 6 or more, a credit card is required to secure the
+                                            reservation</li>
+                                        <li>• Cancellations must be made at least 2 hours in advance</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-primary text-white py-4 px-8 !rounded-button font-semibold text-lg hover:bg-opacity-90 transition-all whitespace-nowrap flex items-center justify-center">
+                            <div class="w-6 h-6 flex items-center justify-center mr-3">
+                                <i class="ri-check-line"></i>
+                            </div>
+                            Confirm Reservation
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p class="text-gray-600 mb-4">Need to make changes or have questions?</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="tel:+15551234567"
+                        class="flex items-center text-primary hover:text-primary/80 transition-colors">
+                        <div class="w-5 h-5 flex items-center justify-center mr-2">
+                            <i class="ri-phone-line"></i>
+                        </div>
+                        Call us: (555) 123-4567
+                    </a>
+                    <a href="mailto:reservations@bifanarestaurant.com"
+                        class="flex items-center text-primary hover:text-primary/80 transition-colors">
+                        <div class="w-5 h-5 flex items-center justify-center mr-2">
+                            <i class="ri-mail-line"></i>
+                        </div>
+                        Email: reservations@bifanarestaurant.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-3xl font-['Pacifico'] text-primary mb-4">Bifana</div>
+                    <p class="text-gray-400">
+                        Authentic Mediterranean & European dining experience in the heart of the city.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html"
+                                data-readdy="true" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="menu.html"
+                                data-readdy="true" class="hover:text-white transition-colors">Menu</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>123 Mediterranean Avenue</li>
+                        <li>Downtown District, City 12345</li>
+                        <li>(555) 123-4567</li>
+                        <li>info@bifanarestaurant.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Hours</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Mon-Thu: 5:00 PM - 10:00 PM</li>
+                        <li>Fri-Sat: 5:00 PM - 11:00 PM</li>
+                        <li>Sunday: 4:00 PM - 9:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Bifana Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script id="mobile-menu-toggle">
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+
+    <script id="date-initialization">
+        document.addEventListener('DOMContentLoaded', function () {
+            const dateInput = document.getElementById('reservation-date');
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.min = tomorrow.toISOString().split('T')[0];
+            dateInput.value = tomorrow.toISOString().split('T')[0];
+        });
+    </script>
+
+    <script id="party-size-selection">
+        document.addEventListener('DOMContentLoaded', function () {
+            const partySizeBtns = document.querySelectorAll('.party-size-btn');
+            const partySizeInput = document.getElementById('party-size');
+            partySizeBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    partySizeBtns.forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    partySizeInput.value = this.dataset.size;
+                });
+            });
+            partySizeBtns[1].click();
+        });
+    </script>
+
+    <script id="time-slot-selection">
+        document.addEventListener('DOMContentLoaded', function () {
+            const timeSlots = document.querySelectorAll('.time-slot');
+            const timeInput = document.getElementById('reservation-time');
+            timeSlots.forEach(slot => {
+                slot.addEventListener('click', function () {
+                    timeSlots.forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                    timeInput.value = this.dataset.time;
+                });
+            });
+        });
+    </script>
+
+    <script id="form-submission">
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('reservation-form');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const reservationData = {
+                    date: formData.get('date'),
+                    time: formData.get('time'),
+                    partySize: formData.get('party-size'),
+                    name: formData.get('name'),
+                    phone: formData.get('phone'),
+                    email: formData.get('email'),
+                    specialRequests: formData.get('special-requests')
+                };
+                if (!reservationData.time) {
+                    alert('Please select a preferred time for your reservation.');
+                    return;
+                }
+                if (!reservationData.partySize) {
+                    alert('Please select the party size for your reservation.');
+                    return;
+                }
+                alert('Thank you! Your reservation request has been submitted. We will contact you shortly to confirm your booking.');
+                form.reset();
+                document.querySelectorAll('.time-slot.selected').forEach(slot => slot.classList.remove('selected'));
+                document.querySelectorAll('.party-size-btn.selected').forEach(btn => btn.classList.remove('selected'));
+                document.querySelectorAll('.party-size-btn')[1].click();
+            });
+        });
+    </script>
+
+</body>
+
+</html>
